@@ -3,7 +3,9 @@ FROM node:24-alpine@sha256:44fce696f38ba8c987c4db89954051000bbd05ffd8d8659ba15ed
 WORKDIR /app
 
 COPY package.json package-lock.json ./
-RUN npm ci
+COPY .npmrc ./
+COPY scripts/install-dependencies.mjs ./scripts/install-dependencies.mjs
+RUN node scripts/install-dependencies.mjs
 
 COPY . .
 ARG VITE_API_BASE_URL

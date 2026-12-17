@@ -10,7 +10,6 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     IOU_NMS=0.45
 
 WORKDIR /app
-ENV PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libgl1 \
     libglib2.0-0 \
@@ -20,7 +19,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt requirements-test.txt ./
-RUN pip install --no-cache-dir -r requirements.txt -r requirements-test.txt
+COPY install_dependencies.py ./
+RUN python install_dependencies.py -r requirements.txt -r requirements-test.txt
 
 COPY main.py validation.py request_limits.py run_tests.sh entrypoint.sh ./
 COPY tests ./tests
