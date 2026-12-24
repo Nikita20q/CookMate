@@ -14,6 +14,6 @@ export function useCurrentUser() {
   return {
     ...query,
     canManageRecipes:
-      accessToken !== null && query.isSuccess && query.data.isStaff === true,
+      accessToken !== null && query.isSuccess && query.data.role === "ADMIN",
   };
 }
